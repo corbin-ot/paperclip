@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useHostNavigation, usePluginAction, usePluginData, type PluginDetailTabProps, type PluginPageProps } from "@paperclipai/plugin-sdk/ui";
 import type { Entry, Run, Settings } from "../ledger.js";
+import { failureMessage } from "../policy.js";
 
 type View = { settings: Settings | null; runs: Array<Run & { events: Entry[] }> };
 const field = "grid gap-1 text-sm";
@@ -56,7 +57,7 @@ export function GoalRuns({ context }: PluginDetailTabProps) {
     setProblem(null);
     setNotice(null);
     try { await work(); refresh(); setNotice(success); }
-    catch (failure) { setProblem(failure instanceof Error ? failure.message : String(failure)); }
+    catch (failure) { setProblem(failureMessage(failure)); }
     finally { setBusy(false); }
   }
 

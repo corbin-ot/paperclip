@@ -33,6 +33,11 @@ export function gateReason(entries: Evidence[], revision: string, requireMerge: 
   return null;
 }
 
+export function failureMessage(failure: unknown): string {
+  const message = failure && typeof failure === "object" && "message" in failure ? failure.message : failure;
+  return String(message);
+}
+
 export function text(value: unknown, name: string, max: number): string {
   if (typeof value !== "string" || !value.trim() || value.length > max) throw new Error(`Invalid ${name}`);
   return value.trim();

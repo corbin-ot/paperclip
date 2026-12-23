@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { capReason, gateReason, latestCompletion } from "../src/policy.js";
+import { capReason, failureMessage, gateReason, latestCompletion } from "../src/policy.js";
 
 const candidate = "invoice-credit-rounding-v1";
 const author = "invoice-fix-worker";
@@ -55,5 +55,11 @@ describe("Goal Loop prototype: each bug has a spend, attempt and time cap", () =
 
   it("permits steward assessment when the last allowed worker attempt has settled", () => {
     expect(capReason({ ...run, attempts: 2 }, before, false)).toBeNull();
+  });
+});
+
+describe("Goal Loop prototype: a refused action tells the operator why", () => {
+  it("shows the reason from the host's plain bridge error, which is not an Error instance", () => {
+    expect(failureMessage({ code: "WORKER_ERROR", message: "Record a failing regression first" })).toBe("Record a failing regression first");
   });
 });
